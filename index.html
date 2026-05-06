@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passagem de Serviço — Fiscalização de Sonda</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Passagem de Serviço — Fiscalização de Sonda</h1>
+        <p>Preencha o modelo e copie a mensagem formatada para WhatsApp ou Teams.</p>
+        <p class="draft-status" id="draftStatus">Rascunho ainda não carregado.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn primary" id="saveDraftBtn" type="button">Salvar rascunho</button>
+        <button class="btn" id="exportDraftBtn" type="button">Exportar rascunho</button>
+        <button class="btn" id="importDraftBtn" type="button">Importar rascunho</button>
+        <button class="btn" id="clearHeaderBtn" type="button">Limpar cabeçalho</button>
+        <button class="btn" id="clearDataBtn" type="button">Limpar dados</button>
+        <button class="btn danger" id="clearAllBtn" type="button">Limpar tudo</button>
+        <input id="importDraftInput" type="file" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <section class="workspace">
+      <form class="form-panel" id="handoverForm" autocomplete="off">
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Identificação</h2>
+            <span class="section-badge">Cabeçalho</span>
+          </div>
+          <div class="grid three">
+            <label>Sonda
+              <input id="sonda" data-header type="text" placeholder="Ex: PR-14" />
+            </label>
+            <label>Início do período
+              <input id="periodoInicio" data-header type="date" />
+            </label>
+            <label>Fim do período
+              <input id="periodoFim" data-header type="date" />
+            </label>
+          </div>
+          <div class="grid" style="margin-top:14px;">
+            <label>Fiscal saindo
+              <select id="fiscalSaindo" data-header>
+                <option value="">Selecione</option>
+                <option value="Rafael Goersch">Rafael Goersch</option>
+                <option value="Leandro Confessor">Leandro Confessor</option>
+              </select>
+            </label>
+            <label>Fiscal entrando
+              <select id="fiscalEntrando" data-header>
+                <option value="">Selecione</option>
+                <option value="Rafael Goersch">Rafael Goersch</option>
+                <option value="Leandro Confessor">Leandro Confessor</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Situação back-to-back: ao escolher um fiscal, o outro é preenchido automaticamente.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>1. Segurança e Conformidade (SMS)</h2>
+            <span class="section-badge">SMS</span>
+          </div>
+          <div class="grid one">
+            <label>Incidentes / Anomalias
+              <textarea id="incidentes" placeholder="Relatar se houve algum evento ou condição insegura"></textarea>
+            </label>
+            <label>Auditorias de Campo
+              <textarea id="auditorias" placeholder="Status de EPCs, check-list de veículos e equipamentos"></textarea>
+            </label>
+            <label>Condições da Unidade
+              <textarea id="condicoesUnidade" placeholder="Status de higiene, refeitório, alojamentos e housekeeping"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>2. Integridade e Well Control</h2>
+            <span class="section-badge">Well Control</span>
+          </div>
+          <div class="grid one">
+            <label>Verificação de Barreiras
+              <textarea id="barreiras" placeholder="Status visual de equipamentos de segurança e testes presenciados"></textarea>
+            </label>
+            <label>ESCP e Treinamentos
+              <textarea id="escp" placeholder="Data do último simulado acompanhado e percepção de prontidão da guarnição"></textarea>
+            </label>
+            <label>Programa de Poço
+              <textarea id="programaPoco" placeholder="Confirmar se segue o programa aprovado ou se há desvios"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>3. Logística e Serviços de Terceiros</h2>
+            <span class="section-badge">Terceiros</span>
+          </div>
+          <div class="grid one">
+            <label>Mobilização de Terceiros
+              <textarea id="mobilizacaoTerceiros" placeholder="Status de prontidão das empresas de perfilagem, cimentação, fluidos, etc."></textarea>
+            </label>
+            <label>Materiais Críticos no Site
+              <textarea id="materiaisCriticos" placeholder="Estoque de revestimento, cabeças de poço e químicos críticos"></textarea>
+            </label>
+            <label>Equipamentos de Terceiros
+              <textarea id="equipamentosTerceiros" placeholder="Condições de manutenção dos equipamentos de apoio mobilizados"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>4. Performance e NPT (Visão Fiscal)</h2>
+            <span class="section-badge">Performance</span>
+          </div>
+          <div class="grid one">
+            <label>Resumo Operacional
+              <textarea id="resumoOperacional" placeholder="Progresso da sonda desde o último handover"></textarea>
+            </label>
+            <label>Cronograma
+              <textarea id="cronograma" placeholder="Atrasos ou antecipações em relação ao planejado"></textarea>
+            </label>
+            <label>Eventos de NPT
+              <textarea id="eventosNpt" placeholder="Principais tempos não produtivos sob ótica da fiscalização"></textarea>
+            </label>
+          </div>
+          <div class="grid" style="margin-top:14px;">
+            <label>NPT acumulado (h)
+              <input id="nptAcumulado" type="number" step="0.1" min="0" placeholder="Ex: 3.5" />
+            </label>
+            <label>Comentário curto sobre NPT acumulado
+              <input id="nptComentario" type="text" placeholder="Opcional" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>5. Plano de Trabalho e Riscos</h2>
+            <span class="section-badge">14 dias</span>
+          </div>
+
+          <div class="subsection-title-row">
+            <h3>Principais Marcos — Próximos 14 dias</h3>
+            <button class="btn small" id="addMarcoBtn" type="button">+ Adicionar marco</button>
+          </div>
+          <div class="item-list" id="marcosList"></div>
+
+          <div class="subsection-title-row spaced">
+            <h3>Top riscos e mitigações</h3>
+            <button class="btn small" id="addRiscoBtn" type="button">+ Adicionar risco</button>
+          </div>
+          <div class="risk-grid" id="riscosList"></div>
+          <p class="hint">A saída será itemizada com bullets. Use preferencialmente até 3 riscos para manter a passagem objetiva.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>6. Observações e Pendências com a Contratada</h2>
+            <span class="section-badge">Contratada</span>
+          </div>
+          <div class="subsection-title-row">
+            <h3>Observações / Pendências</h3>
+            <button class="btn small" id="addObservacaoBtn" type="button">+ Adicionar item</button>
+          </div>
+          <div class="item-list" id="observacoesList"></div>
+          <p class="hint">Cada item será gerado como bullet no texto final.</p>
+        </section>
+      </form>
+
+      <aside class="card preview-panel">
+        <div class="preview-header">
+          <div>
+            <h2>Texto gerado</h2>
+            <p>Copie para WhatsApp ou Teams. Use o botão específico do Teams para manter negrito.</p>
+          </div>
+          <span class="section-badge">Preview</span>
+        </div>
+        <div class="preview-box" id="previewText"></div>
+        <div class="preview-footer">
+          <div class="status" id="copyStatus"></div>
+          <div class="top-actions">
+            <button class="btn" id="copyBtn" type="button">Copiar texto</button>
+            <button class="btn" id="copyTeamsBtn" type="button">Copiar para Teams</button>
+            <button class="btn primary" id="copyWhatsappBtn" type="button">Copiar texto e abrir WhatsApp</button>
+          </div>
+        </div>
+        <p class="hint">Dica: no WhatsApp Web, escolha o grupo e cole a mensagem manualmente. O envio continua sob controle do usuário.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
